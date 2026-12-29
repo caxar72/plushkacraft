@@ -1,0 +1,34 @@
+package ru.plushkacraft;
+
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroups;
+import net.minecraft.item.Items;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.DyeColor;
+
+public class PlushkaCraft implements ModInitializer {
+    public static final String MOD_ID = "plushkacraft";
+    public static final Item[] PLUSHKAS = new Item[16];
+
+    public static Identifier id(String path) {
+        return Identifier.of(MOD_ID, path);
+    }
+
+    @Override
+    public void onInitialize() {
+        for (DyeColor color : DyeColor.values()) {
+            String name = color.getName() + "_plushka";
+            Item item = Registry.register(Registries.ITEM, id(name),
+                    new PlushkaItem(color, new Item.Settings().maxCount(1)));
+            PLUSHKAS[color.getId()] = item;
+        }
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> {
+            for (Item item : PLUSHKAS) entries.add(item);
+        });
+        PlushkaEntity.register();
+    }
+}
