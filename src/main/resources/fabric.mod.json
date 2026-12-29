@@ -4,12 +4,19 @@
   "version": "${version}",
   "name": "Plushka Craft",
   "description": "Цветные надувные плюшки для катания по снежным склонам.",
-  "authors": ["PlushkaCraft"],
+  "authors": [
+    "PlushkaCraft"
+  ],
   "contact": {},
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["ru.plushkacraft.PlushkaCraft"]
+    "main": [
+      "ru.plushkacraft.PlushkaCraft"
+    ],
+    "client": [
+      "ru.plushkacraft.PlushkaClient"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.18.0",

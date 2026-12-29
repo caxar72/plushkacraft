@@ -4,11 +4,10 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroups;
-import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
 import net.minecraft.util.DyeColor;
+import net.minecraft.util.Identifier;
 
 public class PlushkaCraft implements ModInitializer {
     public static final String MOD_ID = "plushkacraft";
@@ -21,14 +20,18 @@ public class PlushkaCraft implements ModInitializer {
     @Override
     public void onInitialize() {
         for (DyeColor color : DyeColor.values()) {
-            String name = color.getName() + "_plushka";
+            String name = color.getId() + "_plushka";
             Item item = Registry.register(Registries.ITEM, id(name),
                     new PlushkaItem(color, new Item.Settings().maxCount(1)));
-            PLUSHKAS[color.getId()] = item;
+            PLUSHKAS[color.getIndex()] = item;
         }
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> {
-            for (Item item : PLUSHKAS) entries.add(item);
-        });
+
         PlushkaEntity.register();
+
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> {
+            for (Item item : PLUSHKAS) {
+                if (item != null) entries.add(item);
+            }
+        });
     }
 }
