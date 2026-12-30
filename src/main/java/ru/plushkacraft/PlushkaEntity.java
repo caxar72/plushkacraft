@@ -20,6 +20,8 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.storage.ReadView;
 import net.minecraft.storage.WriteView;
 import net.minecraft.util.DyeColor;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
@@ -135,6 +137,19 @@ public class PlushkaEntity extends Entity {
                 || world.getBlockState(pos).isOf(Blocks.BLUE_ICE);
     }
 
+    /** ПКМ по установленной плюшке сажает игрока; Shift больше не обязателен. */
+    @Override
+    public ActionResult interact(PlayerEntity player, Hand hand) {
+        if (hasPassengers()) {
+            return ActionResult.PASS;
+        }
+        if (!getEntityWorld().isClient()) {
+            player.startRiding(this);
+        }
+        return ActionResult.SUCCESS;
+    }
+
+    /** Для удобства можно также сесть, подойдя и нажав Shift. */
     @Override
     public void onPlayerCollision(PlayerEntity player) {
         if (!getEntityWorld().isClient() && !hasPassengers() && player.isSneaking()) {
