@@ -7,12 +7,8 @@
     "LLL"
   ],
   "key": {
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "D": {
-      "item": "minecraft:white_dye"
-    }
+    "L": "minecraft:leather",
+    "D": "minecraft:white_dye"
   },
   "result": {
     "id": "plushkacraft:white_plushka",
